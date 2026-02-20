@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>INSANE Visual Showcase</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Background FX (canvas) -->
+  <canvas id="fx"></canvas>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">majda.system</div>
+    <nav class="nav">
+      <a href="#work">Work</a>
+      <a href="#lab">Lab</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="top">
+      <div class="hero__content">
+        <p class="kicker">ENTER THE SYSTEM</p>
+        <h1 class="title">
+          Visual engineering.<br/>
+          <span class="glitch" data-text="Frontend Showcase">Frontend Showcase</span>
+        </h1>
+
+        <p class="subtitle">
+          Scroll-driven parallax + canvas particles + smooth reveals.
+          Vanilla JS. Performance-first.
+        </p>
+
+        <div class="cta">
+          <a class="btn" href="#work">View Projects</a>
+          <button class="btn btn--ghost" id="boost">Boost FX</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat__num" data-count="120">0</div>
+            <div class="stat__label">FPS tuned</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num" data-count="36">0</div>
+            <div class="stat__label">micro-interactions</div>
+          </div>
+          <div class="stat">
+            <div class="stat__num" data-count="8">0</div>
+            <div class="stat__label">sections</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__orb" aria-hidden="true">
+        <div class="orb"></div>
+        <div class="orb orb--2"></div>
+        <div class="orb orb--3"></div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="section" id="work">
+      <h2 class="section__title reveal">Selected Work</h2>
+
+      <div class="grid">
+        <article class="card reveal" data-tilt>
+          <h3>Project: majda_01</h3>
+          <p>Scroll choreography + parallax layers + reveal system.</p>
+          <div class="tags"><span>#vanillaJS</span><span>#parallax</span><span>#a11y</span></div>
+        </article>
+
+        <article class="card reveal" data-tilt>
+          <h3>Project: neon_dashboard</h3>
+          <p>Data UI patterns + skeleton states + error boundaries.</p>
+          <div class="tags"><span>#ux</span><span>#state</span><span>#systems</span></div>
+        </article>
+
+        <article class="card reveal" data-tilt>
+          <h3>Project: glitch_identity</h3>
+          <p>Canvas particles + glitch typography + performance tuning.</p>
+          <div class="tags"><span>#canvas</span><span>#motion</span><span>#perf</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- LAB -->
+    <section class="section" id="lab">
+      <h2 class="section__title reveal">Lab</h2>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>SCROLL</span><span>GLITCH</span><span>PARALLAX</span><span>CANVAS</span>
+          <span>SCROLL</span><span>GLITCH</span><span>PARALLAX</span><span>CANVAS</span>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="panel reveal">
+          <h3>Scroll logic</h3>
+          <p>requestAnimationFrame, not scroll spam. Clean + smooth.</p>
+        </div>
+        <div class="panel reveal">
+          <h3>Performance</h3>
+          <p>DevicePixelRatio scaling, reduced motion, adaptive density.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <h2 class="section__title reveal">Contact</h2>
+      <div class="contact reveal">
+        <p>DM: @codedvibrations</p>
+        <p>Email: kapetanovicmajda10@gmail.com</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>© <span id="year"></span> majda.system — built in vanilla JS</small>
+    </footer>
+  </main>
+
+  <script src="./main.js"></script>
+</body>
+</html>

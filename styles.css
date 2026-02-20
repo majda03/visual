@@ -1,0 +1,301 @@
+:root{
+  --bg:#050608;
+  --fg:#e9eef5;
+  --muted:#a6b1c2;
+  --glass: rgba(255,255,255,0.06);
+  --stroke: rgba(255,255,255,0.12);
+  --shadow: 0 20px 60px rgba(0,0,0,0.55);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background: radial-gradient(1200px 800px at 70% 20%, rgba(0,255,120,0.10), transparent 60%),
+              radial-gradient(900px 600px at 20% 30%, rgba(255,0,180,0.08), transparent 55%),
+              var(--bg);
+  color:var(--fg);
+  overflow-x:hidden;
+}
+
+#fx{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+}
+
+.topbar{
+  position:fixed;
+  top:0; left:0; right:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 22px;
+  backdrop-filter: blur(10px);
+  background: rgba(5,6,8,0.35);
+  border-bottom:1px solid var(--stroke);
+  z-index:10;
+}
+
+.brand{
+  font-weight:700;
+  letter-spacing:0.5px;
+}
+
+.nav a{
+  color:var(--muted);
+  text-decoration:none;
+  margin-left:14px;
+  font-size:14px;
+}
+.nav a:hover{color:var(--fg)}
+
+main{padding-top:70px}
+
+.hero{
+  min-height:92vh;
+  display:grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap:32px;
+  align-items:center;
+  padding: 54px 22px 22px;
+  max-width:1100px;
+  margin:0 auto;
+}
+
+.kicker{
+  color:rgba(0,255,120,0.9);
+  letter-spacing:3px;
+  font-size:12px;
+  margin:0 0 10px;
+}
+
+.title{
+  font-size:54px;
+  line-height:1.02;
+  margin:0 0 14px;
+}
+
+.subtitle{
+  color:var(--muted);
+  max-width:52ch;
+  margin:0 0 20px;
+}
+
+.cta{display:flex; gap:12px; align-items:center; margin: 18px 0 24px;}
+.btn{
+  display:inline-flex;
+  padding:12px 16px;
+  border-radius:12px;
+  border:1px solid var(--stroke);
+  color:var(--fg);
+  text-decoration:none;
+  background: rgba(255,255,255,0.06);
+  box-shadow: var(--shadow);
+  cursor:pointer;
+}
+.btn:hover{transform: translateY(-1px)}
+.btn--ghost{background: transparent}
+
+.stats{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.stat{
+  padding:14px 14px;
+  border-radius:14px;
+  background: var(--glass);
+  border:1px solid var(--stroke);
+  min-width:150px;
+}
+.stat__num{
+  font-size:26px;
+  font-weight:800;
+}
+.stat__label{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.hero__orb{
+  position:relative;
+  height:420px;
+}
+.orb{
+  position:absolute;
+  inset:0;
+  margin:auto;
+  width:320px;
+  height:320px;
+  border-radius:50%;
+  background: radial-gradient(circle at 30% 30%, rgba(0,255,120,0.55), transparent 55%),
+              radial-gradient(circle at 70% 60%, rgba(255,0,180,0.35), transparent 60%),
+              rgba(255,255,255,0.06);
+  filter: blur(0px);
+  box-shadow: 0 0 90px rgba(0,255,120,0.15), 0 0 120px rgba(255,0,180,0.10);
+  animation: float 6s ease-in-out infinite;
+}
+.orb--2{
+  width:240px; height:240px;
+  opacity:0.7;
+  transform: translate(60px, 40px);
+  animation-duration: 7.5s;
+}
+.orb--3{
+  width:190px; height:190px;
+  opacity:0.55;
+  transform: translate(-70px, 80px);
+  animation-duration: 9s;
+}
+
+@keyframes float{
+  0%,100%{transform: translateY(0px)}
+  50%{transform: translateY(-16px)}
+}
+
+/* Glitch text */
+.glitch{
+  position:relative;
+  display:inline-block;
+}
+.glitch::before,
+.glitch::after{
+  content: attr(data-text);
+  position:absolute;
+  left:0; top:0;
+  width:100%;
+  overflow:hidden;
+  opacity:0.8;
+}
+.glitch::before{
+  transform: translate(2px, -1px);
+  filter: drop-shadow(0 0 10px rgba(0,255,120,0.5));
+  clip-path: inset(0 0 55% 0);
+  animation: glitch 2.8s infinite;
+}
+.glitch::after{
+  transform: translate(-2px, 1px);
+  filter: drop-shadow(0 0 10px rgba(255,0,180,0.5));
+  clip-path: inset(45% 0 0 0);
+  animation: glitch 3.2s infinite reverse;
+}
+@keyframes glitch{
+  0%,100%{transform: translate(2px,-1px)}
+  50%{transform: translate(-3px,2px)}
+}
+
+/* Sections */
+.section{
+  max-width:1100px;
+  margin: 0 auto;
+  padding: 70px 22px;
+}
+.section__title{
+  margin:0 0 22px;
+  font-size:28px;
+  letter-spacing:0.3px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:16px;
+}
+.card{
+  padding:18px;
+  border-radius:16px;
+  background: var(--glass);
+  border:1px solid var(--stroke);
+  box-shadow: var(--shadow);
+  transform-style: preserve-3d;
+}
+.card h3{margin:0 0 8px}
+.card p{margin:0 0 12px; color:var(--muted)}
+.tags{display:flex; gap:8px; flex-wrap:wrap}
+.tags span{
+  font-size:12px;
+  color: rgba(0,255,120,0.85);
+  border:1px solid rgba(0,255,120,0.25);
+  padding:6px 10px;
+  border-radius:999px;
+  background: rgba(0,255,120,0.06);
+}
+
+/* Lab elements */
+.marquee{
+  overflow:hidden;
+  border:1px solid var(--stroke);
+  border-radius:16px;
+  background: rgba(255,255,255,0.04);
+  margin: 18px 0 18px;
+}
+.marquee__track{
+  display:flex;
+  gap:38px;
+  padding:16px 0;
+  white-space:nowrap;
+  will-change: transform;
+  animation: marquee 14s linear infinite;
+}
+.marquee__track span{
+  font-weight:800;
+  letter-spacing:4px;
+  color: rgba(255,255,255,0.85);
+}
+@keyframes marquee{
+  from{transform: translateX(0)}
+  to{transform: translateX(-50%)}
+}
+
+.split{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:16px;
+}
+.panel{
+  padding:18px;
+  border-radius:16px;
+  background: rgba(255,255,255,0.04);
+  border:1px solid var(--stroke);
+}
+
+.contact{
+  padding:18px;
+  border-radius:16px;
+  background: rgba(255,255,255,0.04);
+  border:1px solid var(--stroke);
+}
+.footer{
+  padding: 24px 22px 40px;
+  text-align:center;
+  color: var(--muted);
+}
+
+/* Reveal animation */
+.reveal{
+  opacity:0;
+  transform: translateY(14px);
+  transition: 700ms ease;
+}
+.reveal.is-visible{
+  opacity:1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 920px){
+  .hero{grid-template-columns:1fr; min-height:auto}
+  .hero__orb{height:320px}
+  .title{font-size:44px}
+  .grid{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important}
+}
